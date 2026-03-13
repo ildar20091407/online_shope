@@ -1,0 +1,50 @@
+{% load static %}
+
+<div class="col-12 col-sm-6 col-md-3 col-lg-3" style="width: 330px;">
+    <div class="product_card text-center">
+        <div class="d-flex justify-content-between" style="margin-bottom: 10px;">
+            {% if not request.user.is_authenticated %}
+            <a data-bs-toggle="modal" href="#exampleModalToggle" role="button">
+                <img src="{% static 'images/icons/heart.svg' %}" alt="">
+            </a>
+                {% else %}
+            <a href="{% url 'action_fav' product.slug %}" class="product_heart">
+                <img src="{% static 'images/icons/heart.svg' %}" alt="">
+            </a>
+            {% endif %}
+                {% if not request.user.is_authenticated %}
+                    <a data-bs-toggle="modal" href="#exampleModalToggle" role="button">
+                        <img src="{% static 'images/icons/cart.svg' %}" alt="">
+                </a>
+                {% else %}
+                    <a href="{% url 'add_basket' product.slug %}" class="">
+                        <img src="{% static 'images/icons/cart.svg' %}" alt="">
+                    </a>
+            {% endif %}
+        </div>
+
+
+        <a class="product_card-detail" href="{{  product.get_absolute_url }}">
+            <div class="w-100">
+                {% if product.first_photo %}
+                <img class="product_card-img img-fluid" src="{{ product.first_photo.url }}"
+                     alt="{{ product.title }}">
+                {% else %}
+                <span>Фото отсутствует</span>
+                {% endif %}
+            </div>
+            <div class="product_card-description">
+                <p class="product_card-name">{{ product.title }}</p>
+                <p class="product_card-desc">{{ product.color_name }}</p>
+                <p class="product_card-price">{{ product.price }} ₽</p>
+            </div>
+        </a>
+        {% if not request.user.is_authenticated %}
+            <a data-bs-toggle="modal" href="#exampleModalToggle" role="button">
+                <p class="product_card-btn">BUY</p>
+            </a>
+        {% else %}
+            <a href="{% url 'add_basket' product.slug %}" class="product_card-btn">BUY</a>
+        {% endif %}
+    </div>
+</div>

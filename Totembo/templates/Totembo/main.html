@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main %}
+
+
+<main>
+    <!-- BLOCKS GUARANTEES START -->
+    <div class="poster">
+        <div class="container title_content">
+            <div class="row justify-content-center block_text">
+                <div class="col-12 text-content">
+                    <h1 class="header_title">Механические наручные
+                        часы Bulova 97A136</h1>
+                    <p class="header_sub-title">Все часы Bulova изготавливаются из
+                        лучших материалов, от прочной нержавеющей
+                        стали для корпусов и браслетов до высококачественной зернистой кожи для ремешков.</p>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- BLOCKS GUARANTEES START -->
+
+    <section class="products-section products_section-watches">
+        <!-- SECTION QUARTZ EDITION START -->
+        {% for category, data in category_data.items %}
+
+        <h2 class="main_title text-center">{{ category.title }}</h2>
+
+        <!-- товары подкатегорий -->
+        {% for subcat, products in data.subcategories.items %}
+        <h3 class="main_title text-center">{{ subcat.title }}</h3>
+        <div class="container">
+            <div class="row">
+                {% for product in products %}
+                {% include 'components/_card.html' %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+        {% endfor %}
+
+
+        <!-- SECTION QUARTZ EDITION END -->
+
+    </section>
+
+
+    <!-- SLIDER BLOCK START -->
+
+<div class="owl-carousel owl-loaded owl-drag">
+    <div class="owl-stage-outer">
+        <div class="owl-stage">
+
+            {% for i in categories_1 %}
+                <div class="owl-item" style="width: 391px; margin-right: 80px;">
+                    <div class="owl-carousel_block owl-carousel_block-bg">
+                        <div class="owl-carousel_block-content">
+                            {% if i.icon %}
+                                <img src="{{ i.icon.url }}" alt="{{ i.title }}">
+                            {% endif %}
+                        </div>
+                        <a href="{% url 'category_detail' i.slug %}" class="owl-carousel_block-hover">
+                            <p class="owl-carousel_block-desc">{{ i.title }}</p>
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+        <div class="owl-nav disabled">
+            <button type="button" role="presentation" class="owl-prev"><span aria-label="Previous">‹</span></button>
+            <button type="button" role="presentation" class="owl-next"><span aria-label="Next">›</span></button>
+        </div>
+        <div class="owl-dots">
+            <button role="button" class="owl-dot active"><span></span></button>
+            <button role="button" class="owl-dot"><span></span></button>
+        </div>
+    </div>
+
+
+    <!-- SLIDER BLOCK END -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> <!-- Подключаем owl.carousel.min.js -->
+    <script src="{% static 'scripts/owl.carousel.min.js' %}"></script> <!-- Подключаем ваш index.js -->
+    <script src="{% static 'scripts/index.js' %}"></script>
+    <!-- BLOCK EMAIL FORM START -->
+
+
+    <!-- BLOCK EMAIL FORM END -->
+</main>
+
+</body>
+</html>
+
+{% endblock %}

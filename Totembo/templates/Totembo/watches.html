@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main %}
+<div class="container mt-5">
+    <div class="d-flex justify-content-center">
+        <h1 class="mb-4">{{ title }}</h1>
+    </div>
+
+    <!-- Блок фильтров -->
+    <div class="products_filter mb-5">
+        <div class="container">
+            <div class="row bg-light py-3 rounded shadow-sm gap-5">
+
+                <!-- Фильтр по цвету -->
+                <div class="dropdown pt-2 pt-lg-0">
+                    <button class="btn btn-secondary dropdown-toggle w-100" type="button" id="dropdownColor"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                        {% if request.GET.color %}{{ request.GET.color }}{% else %}Color{% endif %}
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="dropdownColor">
+                        <li><a class="dropdown-item" href="?sort_by={{ request.GET.sort_by }}">All Colors</a></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        {% for color in colors %}
+                        <li>
+                            <a class="dropdown-item {% if request.GET.color == color %}active{% endif %}"
+                               href="?color={{ color }}&sort_by={{ request.GET.sort_by }}">
+                                {{ color }}
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <!-- Сортировка -->
+                <div class="dropdown pt-2 pt-lg-0">
+                    <button class="btn btn-secondary dropdown-toggle w-100" type="button" id="dropdownSort"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                        Sort by:
+                        {% if request.GET.sort_by == 'price_asc' %}Low to High
+                        {% elif request.GET.sort_by == 'price_desc' %}High to Low
+                        {% else %}Newest{% endif %}
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="dropdownSort">
+                        <li><a class="dropdown-item" href="?color={{ request.GET.color }}">What's New</a></li>
+                        <li><a class="dropdown-item {% if request.GET.sort_by == 'price_asc' %}active{% endif %}"
+                               href="?color={{ request.GET.color }}&sort_by=price_asc">Price: Low to High</a></li>
+                        <li><a class="dropdown-item {% if request.GET.sort_by == 'price_desc' %}active{% endif %}"
+                               href="?color={{ request.GET.color }}&sort_by=price_desc">Price: High to Low</a></li>
+                    </ul>
+                </div>
+
+                <!-- Фильтр Watch Type -->
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Сетка товаров (Card Grid) -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+        {% for product in products %}
+        {% include 'components/_card.html' %}
+        {% endfor %}
+    </div>
+
+    <!-- Пагинация -->
+    {% if is_paginated %}
+    <nav class="mt-5 d-flex justify-content-center">
+        <ul class="pagination d-flex justify-content-center">
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link text-dark"
+                   href="?page={{ page_obj.previous_page_number }}&color={{ request.GET.color }}&sort_by={{ request.GET.sort_by }}">Previous</a>
+            </li>
+            {% endif %}
+
+            <li class="page-item disabled"><span class="page-link text-dark">{{ page_obj.number }} / {{ paginator.num_pages }}</span>
+            </li>
+
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link text-dark"
+                   href="?page={{ page_obj.next_page_number }}&color={{ request.GET.color }}&sort_by={{ request.GET.sort_by }}">Next</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+
+
+{% endblock %}

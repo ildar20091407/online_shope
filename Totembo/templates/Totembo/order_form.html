@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main %}
+
+<main>
+    <div class="container">
+        <div class="row cart_box">
+
+            <div class="col-lg-6">
+                <div class="box-element">
+                    <a href="{% url 'basket' %}" class="btn btn-success rounded">Назад в корзину</a>
+                    <hr>
+                    <h3>Заказанные товары</h3>
+                    <hr>
+
+                    <div class="cart-row">
+
+                        <div style="flex:2"></div>
+                        <div style="flex:2"><strong>Товар</strong></div>
+                        <div style="flex:1"><strong>Цена</strong></div>
+                        <div style="flex:1"><strong>Кол-во</strong></div>
+                        <div style="flex:1"><strong>Итого</strong></div>
+                    </div>
+
+
+                    {% for item in basket %}
+                    <div class="cart-row align-items-center">
+
+                        <div style="flex:2"><img src="{{ item.product.first_photo.url }}" alt="" class="row-image">
+                        </div>
+                        <div style="flex:2">
+                            <p>{{ item.product.title }}</p>
+                        </div>
+                        <div style="flex:1">
+                            <p>{{ item.product.price }}</p>
+                        </div>
+                        <div style="flex:1" class="d-flex">
+                            <p class="mt-1">{{ item.quantity }} шт.</p>
+
+                        </div>
+                        <div style="flex:1">
+                            <p>{{ item.get_total_price }}</p>
+                        </div>
+
+                    </div>
+                    {% endfor %}
+
+
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="box-element">
+                    <form action="{% url 'create_order' %}" method="post">
+                        {% csrf_token %}
+
+
+                        <div id="user-info">
+                        <hr>
+                        <p>Ваши даные</p>
+                        <hr>
+                        <div class="d-flex gap-5">
+
+                            <div class="form-field">
+                                {{ form.name }}
+                            </div>
+
+                            <div class="form-field">
+                                {{ form.last_name }}
+                            </div>
+                        </div>
+
+                </div>
+
+
+                <div id="shipping-info">
+                    <hr>
+                    <p>Адрес доставки</p>
+                    <hr>
+
+
+                    <div class="form-field">
+                        {{ form.address }}
+                    </div>
+
+                    <div class="form-field">
+                        <select name="city" class="form-select" placeholder="Ваше город..." required=""
+                                id="id_city">
+                            <option value="" selected="">---------</option>
+                            {% for city in cities %}
+                            <option value="{{ city.id }}">{{ city.city }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <select name="region" class="form-select" placeholder="Ваше город..." required=""
+                                id="id_region">
+                            <option value="" selected="">---------</option>
+                            {% for region in regions %}
+                            <option value="{{ region.id }}">{{ region.region }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        {{ form.phone }}
+                    </div>
+
+                </div>
+
+                <button class="btn btn-success rounded" type="submit">Оформить заказ
+                   </button>
+
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+    </div>
+
+</main>
+
+<!-- Скрипт для фильтрации городов по региону -->
+<script>
+    document.getElementById('id_region').addEventListener('change', function() {
+        const regionId = this.value;
+        const citySelect = document.getElementById('id_city');
+        const cityOptions = citySelect.querySelectorAll('option');
+
+        citySelect.disabled = false;
+        citySelect.value = "";
+    cityOptions.forEach(option => {
+            if (option.hasAttribute('data-region')) {
+                if (option.getAttribute('data-region') === regionId) {
+                    option.style.display = 'block';
+                } else {
+                    option.style.display = 'none';
+                }
+            }
+        });
+    });
+
+
+
+</script>
+
+
+{% endblock %}

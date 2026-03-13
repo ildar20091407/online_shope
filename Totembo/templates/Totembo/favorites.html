@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block main %}
+<h1 class="text-center">{{ title }}</h1>
+
+<!-- Все часы -->
+<h2 class="main_title text-center">Избранные</h2>
+<div class="container">
+    <div class="row">
+                        {% for product in products %}
+                            {% include 'components/_card.html' %}
+                        {% endfor %}
+        <p class="text-center">Нет товаров в категории "Часы".</p>
+
+    </div>
+</div>
+
+<!-- Пагинация -->
+<div class="container">
+    <div class="d-flex justify-content-center">
+    <ul class="pagination">
+        {% if goods.has_previous %}
+            <li class="page-item"><a class="page-link" href="?page={{ goods.previous_page_number }}">«</a></li>
+        {% endif %}
+
+        {% for num in goods.paginator.page_range %}
+            {% if goods.number == num %}
+                <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+            {% else %}
+                <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+            {% endif %}
+        {% endfor %}
+
+        {% if goods.has_next %}
+            <li class="page-item"><a class="page-link" href="?page={{ goods.next_page_number }}">»</a></li>
+        {% endif %}
+    </ul>
+        </div>
+</div>
+</div>
+{% endblock %}

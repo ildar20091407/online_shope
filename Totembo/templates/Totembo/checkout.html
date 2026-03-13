@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block main %}
+
+    <main>
+        <div class="container">
+            <div class="row cart_box">
+
+                <div class="col-lg-6">
+                    <div class="box-element">
+                        <a href="/cart/" class="btn btn-success rounded">Назвад в корзину</a>
+                        <hr>
+                        <h3>Заказанные товары</h3>
+                        <hr>
+
+                        <div class="cart-row">
+
+                            <div style="flex:2"></div>
+                            <div style="flex:2"><strong>Товар</strong></div>
+                            <div style="flex:1"><strong>Цена</strong></div>
+                            <div style="flex:1"><strong>Кол-во</strong></div>
+                            <div style="flex:1"><strong>Итого</strong></div>
+                        </div>
+
+
+
+
+                        <div class="cart-row align-items-center">
+                            <div style="flex:2"><img src="../images/products/product1.png" alt="" class="row-image">
+                            </div>
+                            <div style="flex:2">
+                                <p>Rolex</p>
+                            </div>
+                            <div style="flex:1">
+                                <p>600,0</p>
+                            </div>
+
+                            <div style="flex:1" class="d-flex">
+                                <p class="mt-1">1</p>
+
+                            </div>
+
+
+                            <div style="flex:1">
+                                <p>600,0</p>
+                            </div>
+                        </div>
+
+
+
+
+
+
+                        <div class="cart-row align-items-center">
+                            <div style="flex:2"><img src="../images/products/product1.png" alt="" class="row-image">
+                            </div>
+                            <div style="flex:2">
+                                <p>Hublot</p>
+                            </div>
+                            <div style="flex:1">
+                                <p>300,0</p>
+                            </div>
+
+                            <div style="flex:1" class="d-flex">
+                                <p class="mt-1">1</p>
+
+                            </div>
+
+
+                            <div style="flex:1">
+                                <p>300,0</p>
+                            </div>
+                        </div>
+
+
+
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="box-element">
+                        <form action="/payment/" method="post">
+                            <input type="hidden" name="csrfmiddlewaretoken"
+                                value="F8UOXk1GKLMsXDrVRtpyP9OemBKtmrx18fwPRQlvGjp4J9oAHjm6eKye64Ja4MVP">
+
+                            <div id="user-info">
+                                <hr>
+                                <p>Ваши даные</p>
+                                <hr>
+
+                                <div class="form-field">
+                                    <input type="text" name="first_name" class="form-control" placeholder="Ваше имя..."
+                                        maxlength="250" required="" id="id_first_name">
+                                </div>
+
+                                <div class="form-field">
+                                    <input type="text" name="last_name" class="form-control"
+                                        placeholder="Ваше фамилия..." maxlength="250" required="" id="id_last_name">
+                                </div>
+
+                            </div>
+
+
+                            <div id="shipping-info">
+                                <hr>
+                                <p>Адрес доставки</p>
+                                <hr>
+
+
+                                <div class="form-field">
+                                    <input type="text" name="address" class="form-control" placeholder="Ваш адрес..."
+                                        maxlength="300" required="" id="id_address">
+                                </div>
+
+                                <div class="form-field">
+                                    <select name="city" class="form-select" placeholder="Ваше город..." required=""
+                                        id="id_city">
+                                        <option value="" selected="">---------</option>
+
+                                        <option value="1">Ташкент</option>
+
+                                        <option value="2">Самарканд</option>
+
+                                        <option value="3">Кибрай</option>
+
+                                        <option value="4">Чирчик</option>
+
+                                    </select>
+                                </div>
+
+                                <div class="form-field">
+                                    <input type="text" name="region" class="form-control" placeholder="Ваш регион..."
+                                        maxlength="300" required="" id="id_region">
+                                </div>
+
+                                <div class="form-field">
+                                    <input type="text" name="phone" class="form-control" placeholder="Ваш телефон..."
+                                        maxlength="250" required="" id="id_phone">
+                                </div>
+
+                            </div>
+
+                            <button class="btn btn-success rounded" type="submit">Оформить заказ</button>
+
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+{% endblock %}
+

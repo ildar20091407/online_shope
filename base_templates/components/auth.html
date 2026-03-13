@@ -1,0 +1,114 @@
+{% load static %}
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-black text-light">
+      <div class="modal-header text-light">
+        <h1 class="modal-title fs-5 text-light" id="exampleModalToggleLabel">Вход в аккаунт</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+      </div>
+      <div class="modal-body">
+
+        <form action="{% url 'login' %}" method="post">
+          {% csrf_token %}
+          <p class="d-flex justify-content-between">
+    <label for="id_username">Имя пользователя:</label>
+    {{ log_form.username }}
+
+
+  </p>
+
+
+  <p class="d-flex justify-content-between">
+    <label for="id_password">Password:</label>
+    {{ log_form.password }}
+
+
+
+
+  </p>
+
+          <div class="d-flex justify-content-between">
+          <button class="btn btn-success rounded" type="submit">Войти</button>
+          <a class="btn btn-primary rounded" data-bs-target="#exampleModalToggle2" data-bs-toggle="modal">Регистрация</a>
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+<div class="modal fade" id="exampleModalToggle2" aria-hidden="true" aria-labelledby="exampleModalToggleLabel2" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content bg-black text-light">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5 text-light" id="exampleModalToggleLabel2">Регистрация</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+      </div>
+      <div class="modal-body">
+
+        <form action="{% url 'register' %}" method="post" >
+          {% csrf_token %}
+
+          <p class="d-flex justify-content-between">
+    <label for="id_username">Username:</label>
+    {{ reg_form.username }}
+
+
+  </p>
+
+
+  <p class="d-flex justify-content-between">
+    <label for="id_first_name">First name:</label>
+    {{ reg_form.first_name }}
+
+
+  </p>
+
+
+  <p class="d-flex justify-content-between">
+    <label for="id_last_name">Last name:</label>
+    {{ reg_form.last_name }}
+
+
+  </p>
+
+
+  <p class="d-flex justify-content-between">
+    <label for="id_password1">Password1:</label>
+    {{ reg_form.password1 }}
+
+
+  </p>
+
+
+  <p class="d-flex justify-content-between">
+    <label for="id_password2">Password2:</label>
+    {{ reg_form.password2 }}
+
+
+
+
+  </p>
+
+          <div class="d-flex justify-content-between">
+          <button class="btn btn-success rounded" type="submit">Зарегистрироваться</button>
+            <a class="btn btn-primary" data-bs-target="#exampleModalToggle" data-bs-toggle="modal">Вернуться в логин</a>
+
+          </div>
+
+        </form>
+
+
+      </div>
+    </div>
+    </div>
+    </div>
+
+
+
+

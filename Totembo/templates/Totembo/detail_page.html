@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+
+{% block main %}
+<main>
+    <section class="product_detail">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="product_detail-slider">
+                        <div class="product_detail-slider_block">
+                            <img src="../images/product_detail-img.png" alt="">
+                        </div>
+                        <div class="product_detail-slider_block mine_img-product_detail">
+                            <img style="width: 500px; height: 500px; padding: 20px;" src="{{ product_detail.first_photo.url }}" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="product_detail-info">
+                        <h2 class="product_detail-title">{{ product_detail.title }}</h2>
+                        <p class="product_detail-desc">{{ product_detail.color_name }}</p>
+                        <p class="product_detail-price">{{ product_detail.price }} ₽</p>
+
+                        <ul class="product_detail-characteristic">
+                            <li class="product_detail-characteristic_item d-flex justify-content-between">
+                                <span>Size (mm)</span>
+                                <span>{{ product_detail.Size }}</span>
+                            </li>
+                            <li class="product_detail-characteristic_item d-flex justify-content-between">
+                                <span>Colour</span>
+                                <span>{{ product_detail.color_name }}</span>
+                            </li>
+                            <li class="product_detail-characteristic_item d-flex justify-content-between">
+                                <span>Watch type</span>
+                                <span>{{ product_detail.category }}</span>
+                            </li>
+                            <li class="product_detail-characteristic_item d-flex justify-content-between">
+                                <span>{{ product_detail.desc }}</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <p class="product_detail-guarantee">30 days return, free shipping</p>
+                    {% if not request.user.is_authenticated %}
+                        <a data-bs-toggle="modal" href="#exampleModalToggle" role="button">
+                            <p class="product_card-btn">BUY</p>
+                        </a>
+                    {% else %}
+                    <a href="{% url 'add_basket' slug=product_detail.slug %}" class="product_detail-buy_btn">ADD TO CART</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="brand_info d-flex justify-content-center">
+        <div class="brand_info-block d-flex flex-column justify-content-center" style="padding: 20px;">
+            <p class="brand_info-desc">{{ product_detail.desc }}</p>
+        </div>
+        <div width="150">
+            <img style="width: 300px; height: 300px; padding: 20px;" src="{{ product_detail.first_photo.url }}" alt="">
+        </div>
+    </section>
+<div class="customer_reviews">
+    <h2 class="product_detail-main-title text-center">CUSTOMER REVIEWS</h2>
+
+    <!-- Форма для добавления нового отзыва -->
+    {% if request.user.is_authenticated %}
+    <div class="container mb-5">
+        <form method="post" class="d-flex flex-column align-items-center">
+            {% csrf_token %}
+            <div style="width: 100%; max-width: 600px;">
+                {{ form.text }} <!-- Это ваше поле из CommentForm с классом contact__section-input -->
+                <button type="submit" class="btn btn-dark mt-2 w-100">Оставить отзыв</button>
+            </div>
+        </form>
+    </div>
+    {% endif %}
+<div class="container">
+    <div class="customer_reviews-slider" style="margin-bottom: 50px;">
+        <div class="d-flex justify-content-between gap-5" >
+        {% for comment in product_detail.comments.all %}
+        <div class="customer_reviews-slider_block">
+            <!-- Имя пользователя из профиля -->
+            <h5 class="customer_reviews-title">{{ comment.user.user.username|upper }}</h5>
+
+            <div class="d-flex justify-content-between">
+                <small class="customer_reviews-status">Verified client</small>
+                <!-- Дата создания -->
+                <span class="customer_reviews-date">{{ comment.created_at|date:"d/m/y" }}</span>
+            </div>
+
+            <!-- Текст комментария -->
+            <p class="customer_reviews-desc">{{ comment.text }}</p>
+        </div>
+
+        {% empty %}
+            </div>
+        <div class="text-center">
+            <p class="customer_reviews-desc">Будьте первым, кто оставит отзыв об этом товаре!</p>
+        </div>
+        {% endfor %}
+        </div>
+    </div>
+</div>
+    <div class="container">
+{% for category, data in category_data.items %}
+    <h2>{{ category.title }}</h2>
+    <div class="row">
+        {% for product in data.products %}
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                <div class="product_card text-center">
+                    <div class="product_card-basket">
+                        <a href="#" class="product_card_basket-link basket_icon">
+                            <!-- SVG корзины -->
+                        </a>
+                    </div>
+                    <a class="product_card-detail" href="{{ product.get_absolute_url }}">
+                        <div class="w-100">
+                            {% if product.first_photo %}
+                                <img class="product_card-img img-fluid"  src="{{ product.first_photo.url }}" alt="{{ product.title }}">
+                            {% else %}
+                                <span>Фото отсутствует</span>
+                            {% endif %}
+                        </div>
+                        <div class="product_card-description">
+                            <p class="product_card-name">{{ product.title }}</p>
+                            <p class="product_card-desc">{{ product.color_name }}</p>
+                            <p class="product_card-price">{{ product.price }} ₽</p>
+                        </div>
+                    </a>
+                    <a href="" class="product_card-btn">BUY</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+
+{% endfor %}
+</div>
+
+{% endblock %}
